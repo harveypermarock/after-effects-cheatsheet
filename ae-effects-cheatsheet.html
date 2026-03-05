@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>After Effects — Effects & Presets Cheatsheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #2a2a3a;
+    --accent: #7b5ea7;
+    --accent2: #e8643a;
+    --accent3: #3ab8e8;
+    --accent4: #4ae87a;
+    --accent5: #e8c73a;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Barlow Condensed', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    padding: 60px 48px 40px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,94,167,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: 100px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,100,58,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .app-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: white;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .app-badge span {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-family: var(--sans);
+    font-weight: 900;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+    display: block;
+  }
+
+  .header-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+    flex-shrink: 0;
+    padding-top: 8px;
+  }
+
+  .subtitle {
+    margin-top: 20px;
+    font-size: 17px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    max-width: 600px;
+    text-transform: uppercase;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    gap: 0;
+    padding: 0 48px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  nav a {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 14px 20px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  nav a:hover { color: var(--text); border-color: var(--accent); }
+
+  /* LAYOUT */
+  main {
+    padding: 48px;
+    display: grid;
+    gap: 40px;
+  }
+
+  /* CATEGORY */
+  .category {
+    display: grid;
+    gap: 0;
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .cat-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  .cat-label {
+    font-family: var(--sans);
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .cat-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .cat-count {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* GRID */
+  .effects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  /* CARD */
+  .effect-card {
+    background: var(--card);
+    padding: 18px 20px;
+    position: relative;
+    transition: background 0.15s;
+  }
+
+  .effect-card:hover {
+    background: #1c1c28;
+  }
+
+  .effect-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--cat-color, var(--accent));
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .effect-card:hover::before { opacity: 1; }
+
+  .effect-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 5px;
+    letter-spacing: 0.02em;
+  }
+
+  .effect-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 2px;
+    background: var(--cat-color, var(--accent));
+    color: #000;
+    opacity: 0.85;
+    margin-bottom: 8px;
+  }
+
+  .effect-desc {
+    font-size: 13px;
+    color: #9090b8;
+    font-weight: 300;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+
+  /* COLOR CODING PER CATEGORY */
+  .cat-blur      { --cat-color: var(--accent3); }
+  .cat-distort   { --cat-color: var(--accent2); }
+  .cat-color     { --cat-color: var(--accent5); }
+  .cat-generate  { --cat-color: var(--accent4); }
+  .cat-stylize   { --cat-color: var(--accent); }
+  .cat-simulate  { --cat-color: #e83a9a; }
+  .cat-transition { --cat-color: #3ae8c7; }
+  .cat-text      { --cat-color: #a0e83a; }
+  .cat-time      { --cat-color: #e8a03a; }
+  .cat-audio     { --cat-color: #3a6ae8; }
+  .cat-3d        { --cat-color: #c83ae8; }
+  .cat-expression { --cat-color: #e83a3a; }
+  .cat-keying    { --cat-color: #3ae8e8; }
+
+  /* LABEL colors */
+  .cat-blur .cat-label      { color: var(--accent3); }
+  .cat-distort .cat-label   { color: var(--accent2); }
+  .cat-color .cat-label     { color: var(--accent5); }
+  .cat-generate .cat-label  { color: var(--accent4); }
+  .cat-stylize .cat-label   { color: var(--accent); }
+  .cat-simulate .cat-label  { color: #e83a9a; }
+  .cat-transition .cat-label{ color: #3ae8c7; }
+  .cat-text .cat-label      { color: #a0e83a; }
+  .cat-time .cat-label      { color: #e8a03a; }
+  .cat-audio .cat-label     { color: #3a6ae8; }
+  .cat-3d .cat-label        { color: #c83ae8; }
+  .cat-expression .cat-label{ color: #e83a3a; }
+  .cat-keying .cat-label    { color: #3ae8e8; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    header, main, footer, nav { padding-left: 20px; padding-right: 20px; }
+    h1 { font-size: 36px; }
+    .effects-grid { grid-template-columns: 1fr; }
+    .header-top { flex-direction: column; }
+    .header-meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="app-badge"><span></span>Adobe After Effects</div>
+  <div class="header-top">
+    <div>
+      <h1>Effects &amp;<em>Presets</em></h1>
+      <p class="subtitle">Complete visual reference — capabilities &amp; use cases for every major effect category</p>
+    </div>
+    <div class="header-meta">
+      AE 2025<br>
+      CC–2025<br>
+      13 Categories<br>
+      80+ Effects
+    </div>
+  </div>
+</header>
+
+<nav>
+  <a href="#blur">Blur &amp; Sharpen</a>
+  <a href="#distort">Distort</a>
+  <a href="#color">Color Correction</a>
+  <a href="#generate">Generate</a>
+  <a href="#stylize">Stylize</a>
+  <a href="#simulate">Simulate</a>
+  <a href="#transition">Transition</a>
+  <a href="#keying">Keying</a>
+  <a href="#time">Time</a>
+  <a href="#text">Text</a>
+  <a href="#audio">Audio</a>
+  <a href="#3d">3D Channel</a>
+  <a href="#expression">Utility</a>
+</nav>
+
+<main>
+
+  <!-- BLUR & SHARPEN -->
+  <section class="category cat-blur" id="blur">
+    <div class="cat-header">
+      <span class="cat-num">01</span>
+      <span class="cat-label">Blur &amp; Sharpen</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">12 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">Camera Lens Blur</div>
+        <div class="effect-tag">Optical</div>
+        <div class="effect-desc">Simulates real camera lens defocus with iris shape, diffraction fringe, highlights boost — the most photorealistic blur in AE.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Camera-Shake Deblur</div>
+        <div class="effect-tag">Correction</div>
+        <div class="effect-desc">Reverses motion blur caused by camera shake. Analyzes motion vectors and deconvolves the blur kernel.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Radial Blur</div>
+        <div class="effect-tag">Creative</div>
+        <div class="effect-desc">Spin or zoom blur radiating from a center point. Great for speed ramps, warp effects, and hyperdrive looks.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Radial Fast Blur</div>
+        <div class="effect-tag">Performance</div>
+        <div class="effect-desc">GPU-accelerated radial blur for real-time spin/zoom streaks without render lag.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Vector Blur</div>
+        <div class="effect-tag">Map-Driven</div>
+        <div class="effect-desc">Blurs along direction defined by a map layer (normals, flow fields). Produces liquid, plasma, or energy-flow aesthetics.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Directional Blur</div>
+        <div class="effect-tag">Motion</div>
+        <div class="effect-desc">Smears pixels in a single user-defined angle — classic motion blur for fast-moving objects or background streaks.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Fast Box Blur</div>
+        <div class="effect-tag">Workhorse</div>
+        <div class="effect-desc">GPU-accelerated box blur with iteration control. Fastest general-purpose blur; essential for glow base-passes and softening masks.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Gaussian Blur</div>
+        <div class="effect-tag">Standard</div>
+        <div class="effect-desc">Smooth, bell-curve softening. The go-to for skin retouching, matte softening, and subtle depth-of-field fakes.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Radial Blur</div>
+        <div class="effect-tag">Classic</div>
+        <div class="effect-desc">Legacy spin/zoom blur with Spin and Zoom modes. Useful for vintage zoom transitions and rotational energy.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Smart Blur</div>
+        <div class="effect-tag">Edge-Aware</div>
+        <div class="effect-desc">Blurs within edge boundaries only — smooths textures without eroding hard edges. Great for skin cleanup and stylized looks.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Unsharp Mask</div>
+        <div class="effect-tag">Sharpen</div>
+        <div class="effect-desc">Boosts apparent sharpness by increasing contrast along edges using a classic photographic unsharp masking technique.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Bilateral Blur</div>
+        <div class="effect-tag">Edge-Preserving</div>
+        <div class="effect-desc">Smooths color variations while protecting edges — ideal for beauty retouching and painterly posterization prep.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISTORT -->
+  <section class="category cat-distort" id="distort">
+    <div class="cat-header">
+      <span class="cat-num">02</span>
+      <span class="cat-label">Distort</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">16 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">CC Bend It</div>
+        <div class="effect-tag">Warp</div>
+        <div class="effect-desc">Bends a layer between two user-defined points — perfect for flexible objects like arms, trees, or antenna wobbles.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Bender</div>
+        <div class="effect-tag">Warp</div>
+        <div class="effect-desc">Arcs or bends layer geometry along a spine — good for flag waves and flexible surface deformation.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Blobbylize</div>
+        <div class="effect-tag">Organic</div>
+        <div class="effect-desc">Displaces and softens pixels to create blobby, gelatinous, biological forms from flat imagery.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Flo Motion</div>
+        <div class="effect-tag">Fluid</div>
+        <div class="effect-desc">Two-point fluid warp with swirling, liquid displacement — for water ripples, portal effects, and flowing transitions.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Griddler</div>
+        <div class="effect-tag">Tile</div>
+        <div class="effect-desc">Cuts a layer into a grid and scrambles/rotates/scales tiles — used for glitch transitions, data-moshing aesthetics.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Lens</div>
+        <div class="effect-tag">Optical</div>
+        <div class="effect-desc">Barrel and pincushion lens distortion simulation — match camera lens characteristics or exaggerate fisheye/telephoto looks.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Page Turn</div>
+        <div class="effect-tag">Transition</div>
+        <div class="effect-desc">Realistic page-curl effect with back-face texture control — used for book reveals, map unfolds, and layout transitions.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Power Pin</div>
+        <div class="effect-tag">Corner Pin</div>
+        <div class="effect-desc">Four-corner pin with true perspective — the standard for screen replacement and mapping footage onto surfaces.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Ripple Pulse</div>
+        <div class="effect-tag">Radial Warp</div>
+        <div class="effect-desc">Emanates ripple shockwaves outward from a point over time — syncs with sound hits and impact moments.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Slant</div>
+        <div class="effect-tag">Shear</div>
+        <div class="effect-desc">Horizontal or vertical layer shear — quick italic text skew, shadow casting, and false perspective creation.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Smear</div>
+        <div class="effect-tag">Smear</div>
+        <div class="effect-desc">Elastically stretches pixels between two points — cartoon smear frames, gooey pull effects, and morph transitions.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Split / CC Split 2</div>
+        <div class="effect-tag">Slice</div>
+        <div class="effect-desc">Splits a layer apart at a defined line and separates the halves — for reveal transitions and glitch slice effects.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Tiler</div>
+        <div class="effect-tag">Tile</div>
+        <div class="effect-desc">Tiles a layer into a mosaic grid with phase control — infinite repeating pattern backgrounds and scale-reveal effects.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Liquify</div>
+        <div class="effect-tag">Mesh Warp</div>
+        <div class="effect-desc">Brush-based mesh deformation (push, twirl, bloat, pucker, warp) — face retouching, body shaping, and cartoon squash-stretch.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Puppet Pin Tool</div>
+        <div class="effect-tag">Rigging</div>
+        <div class="effect-desc">Pin-based mesh animation for organic character movement — articulates flat illustrations without a full rig.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Wave Warp</div>
+        <div class="effect-tag">Periodic</div>
+        <div class="effect-desc">Applies continuous wave displacement (sine, square, sawtooth, etc.) — flag waving, ocean surfaces, audio visualizer shapes.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR CORRECTION -->
+  <section class="category cat-color" id="color">
+    <div class="cat-header">
+      <span class="cat-num">03</span>
+      <span class="cat-label">Color Correction</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">12 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">Lumetri Color</div>
+        <div class="effect-tag">Full Suite</div>
+        <div class="effect-desc">Premiere Pro's full color panel inside AE — basic, curves, HSL secondary, vignette, creative LUT loader. The main grading engine.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Curves</div>
+        <div class="effect-tag">Tone/Color</div>
+        <div class="effect-desc">Per-channel (R/G/B/Master) curve control for precise contrast, color grading, and lift-gamma-gain adjustments.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Hue/Saturation</div>
+        <div class="effect-tag">HSL</div>
+        <div class="effect-desc">Shift hue, boost/crush saturation, adjust lightness globally or per color channel. Essential for color replacement and desaturation FX.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Color Balance</div>
+        <div class="effect-tag">Shadows/Mids/Hi</div>
+        <div class="effect-desc">Independently push color into shadows, midtones, and highlights — standard three-way color wheel grading.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Levels</div>
+        <div class="effect-tag">Range</div>
+        <div class="effect-desc">Set black point, white point, and gamma per channel — clamp exposure and set legal broadcast levels.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Brightness &amp; Contrast</div>
+        <div class="effect-tag">Simple</div>
+        <div class="effect-desc">Simple global luminance and contrast sliders. Quick fix or intentional overexposure/crushed-black stylization.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Selective Color</div>
+        <div class="effect-tag">Targeted</div>
+        <div class="effect-desc">Adjust CMYK ink amounts within specific color ranges (reds, yellows, greens…) — print-accurate color shifts and skin tone tweaks.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Tritone</div>
+        <div class="effect-tag">Duotone</div>
+        <div class="effect-desc">Maps luminance to three colors (shadow, midtone, highlight) — duotone/tritone poster effects with full color control.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Colorama</div>
+        <div class="effect-tag">Gradient Map</div>
+        <div class="effect-desc">Maps input channel values to a full color wheel gradient — creates psychedelic false-color thermal/infrared looks and abstract visualizations.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Photo Filter</div>
+        <div class="effect-tag">Warm/Cool</div>
+        <div class="effect-desc">Simulates photographic gel filters (warming 85, cooling 80, custom) — quick white-balance shifts and cinematic color casts.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Vibrance</div>
+        <div class="effect-tag">Saturation</div>
+        <div class="effect-desc">Smart saturation that protects already-saturated colors and skin tones — natural color pop without clipping.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Change to Color</div>
+        <div class="effect-tag">Replacement</div>
+        <div class="effect-desc">Replaces a sampled source color with a target color across the layer — product color variants and logo recoloring.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATE -->
+  <section class="category cat-generate" id="generate">
+    <div class="cat-header">
+      <span class="cat-num">04</span>
+      <span class="cat-label">Generate</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">12 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">Advanced Lightning</div>
+        <div class="effect-tag">Procedural</div>
+        <div class="effect-desc">Generates animated branching lightning bolts between two points with turbulence, forks, and glow — electrical and supernatural FX.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Audio Waveform</div>
+        <div class="effect-tag">Audio Viz</div>
+        <div class="effect-desc">Draws a real-time waveform from an audio layer's amplitude — podcast visualizers, music video HUDs, waveform graphics.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Audio Spectrum</div>
+        <div class="effect-tag">Audio Viz</div>
+        <div class="effect-desc">Displays frequency spectrum bars/lines driven by audio — EQ visualizers, reactive music graphics with path-based shapes.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Beam</div>
+        <div class="effect-tag">Laser/Light</div>
+        <div class="effect-desc">Creates an animated energy beam between two points with length, softness, and time controls — lasers, tractor beams, lightsabers base.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Glue Gun</div>
+        <div class="effect-tag">Trail</div>
+        <div class="effect-desc">Paints a path-following blob trail behind a motion path — glue drips, paint strokes, slime trails, viscous fluid effects.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Light Rays</div>
+        <div class="effect-tag">God Rays</div>
+        <div class="effect-desc">Generates volumetric light rays (crepuscular rays) emanating from bright areas of a layer — sunbeams, divine light, headlight shafts.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Light Burst 2.5</div>
+        <div class="effect-tag">Radial Streak</div>
+        <div class="effect-desc">Streaks pixels outward from a center point in a burst — energy explosions, star wipes, and logo reveals.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Threads</div>
+        <div class="effect-tag">Fiber</div>
+        <div class="effect-desc">Generates animated thread/fiber/rope-like strands from source pixels — fabric, neural networks, filament, and web aesthetics.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Cell Pattern</div>
+        <div class="effect-tag">Procedural</div>
+        <div class="effect-desc">Generates Voronoi/cellular noise patterns — organic skin textures, reptile scales, cracked earth, and abstract animated backgrounds.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Checkerboard</div>
+        <div class="effect-tag">Graphic</div>
+        <div class="effect-desc">Creates an animatable two-color checkerboard grid — graphic design backgrounds, transition overlays, UV test patterns.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Fractal Noise</div>
+        <div class="effect-tag">Noise/Texture</div>
+        <div class="effect-desc">The most versatile generator in AE — Perlin noise with octave, scale, complexity, evolution controls. Basis for clouds, fire, water, smoke, displacement maps, and terrain.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Gradient Ramp</div>
+        <div class="effect-tag">Gradient</div>
+        <div class="effect-desc">Linear or radial gradient between two colors with animatable start/end points — sky backgrounds, vignettes, overlay tints.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLIZE -->
+  <section class="category cat-stylize" id="stylize">
+    <div class="cat-header">
+      <span class="cat-num">05</span>
+      <span class="cat-label">Stylize</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">12 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">Glow</div>
+        <div class="effect-tag">Light Bleed</div>
+        <div class="effect-desc">Threshold-based luminance bloom — adds halo bloom around bright areas. Neon signs, UI HUDs, sci-fi emissive surfaces.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Burn Film</div>
+        <div class="effect-tag">Film FX</div>
+        <div class="effect-desc">Simulates film burning and melting from random points — analog film damage, horror intros, vintage destruction transitions.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Glass</div>
+        <div class="effect-tag">Refraction</div>
+        <div class="effect-desc">Uses a bump map layer to simulate glass refraction — frosted glass, water surface refraction, lens distortion overlays.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC HexTile</div>
+        <div class="effect-tag">Mosaic</div>
+        <div class="effect-desc">Renders the layer as hexagonal tiles — honeycomb overlays, sci-fi data screens, abstract mosaic transitions.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Kaleida</div>
+        <div class="effect-tag">Kaleidoscope</div>
+        <div class="effect-desc">Creates kaleidoscopic mirror reflections with rotation and center controls — music video VJing, trippy geometric symmetry.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Mr. Mercury</div>
+        <div class="effect-tag">Liquid</div>
+        <div class="effect-desc">Drops mercury-like liquid blobs that pool and merge according to gravity and birth-rate settings — metallic fluid effects.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Plastic</div>
+        <div class="effect-tag">3D Shading</div>
+        <div class="effect-desc">Adds fake 3D plastic/metallic shading with specular highlight and bump intensity — embossed, glossy, and molded material looks.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Threshold RGB</div>
+        <div class="effect-tag">Posterize</div>
+        <div class="effect-desc">Per-channel threshold clipping turning imagery into high-contrast duotone — risograph print looks, neon RGB split.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Cartoon</div>
+        <div class="effect-tag">Toon Shader</div>
+        <div class="effect-desc">Converts footage into illustrated/cartoon look with edge detection, fill simplification, and shading softening — rotoscope base and anime aesthetics.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Find Edges</div>
+        <div class="effect-tag">Edge Detect</div>
+        <div class="effect-desc">Isolates and highlights pixel boundaries as colored lines on black — neon outlines, pencil sketch base, glowing wireframe effects.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Mosaic</div>
+        <div class="effect-tag">Pixelate</div>
+        <div class="effect-desc">Reduces resolution to blocky pixel grid — censoring faces, 8-bit retro aesthetics, and low-res broadcast looks.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Roughen Edges</div>
+        <div class="effect-tag">Erode</div>
+        <div class="effect-desc">Fractal-erodes layer edges to create aged, burnt, torn, or organic borders — worn paper, burned titles, hand-cut collage effects.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATE -->
+  <section class="category cat-simulate" id="simulate">
+    <div class="cat-header">
+      <span class="cat-num">06</span>
+      <span class="cat-label">Simulate</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">8 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">CC Ball Action</div>
+        <div class="effect-tag">Particle</div>
+        <div class="effect-desc">Replaces pixels with spheres that scatter and re-assemble — particle displacement, ball-pit reveals, 3D grid formations.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Bubbles</div>
+        <div class="effect-tag">Particle</div>
+        <div class="effect-desc">Generates rising soap bubbles with wobble, reflection, and shading — underwater scenes, champagne fizz, dreamy overlays.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Drizzle</div>
+        <div class="effect-tag">Rain</div>
+        <div class="effect-desc">Simulates rain droplets striking a water surface with ripple displacement — puddles, wet surfaces, rain-on-lens effects.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Hair</div>
+        <div class="effect-tag">Fiber/Fur</div>
+        <div class="effect-desc">Generates hair or grass strands from alpha edges with gravity, length, and stiffness — fur, grass fields, hair FX, energy tendrils.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Particle World</div>
+        <div class="effect-tag">3D Particles</div>
+        <div class="effect-desc">Full 3D particle system with birth, physics, gravity, and multiple particle types — fire, smoke, sparkles, space dust, explosions.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Pixel Polly</div>
+        <div class="effect-tag">Shatter</div>
+        <div class="effect-desc">Shatters a layer into spinning polygon shards with gravity — glass breaks, logo destruction, pixel explosion transitions.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Rainfall</div>
+        <div class="effect-tag">Rain</div>
+        <div class="effect-desc">Overlay of falling rain streaks with wind, speed, and opacity control — environmental weather compositing.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Snowfall</div>
+        <div class="effect-tag">Snow</div>
+        <div class="effect-desc">Falling snow particles with flake size variance, wind drift, and depth — seasonal compositing and holiday overlays.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSITION -->
+  <section class="category cat-transition" id="transition">
+    <div class="cat-header">
+      <span class="cat-num">07</span>
+      <span class="cat-label">Transition</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">6 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">CC Glass Wipe</div>
+        <div class="effect-tag">Reveal</div>
+        <div class="effect-desc">Wipes between layers using the luminance of a gradient map through a glass-like refraction effect — organic, fluid transitions.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Grid Wipe</div>
+        <div class="effect-tag">Tile Reveal</div>
+        <div class="effect-desc">Reveals the underlying layer tile-by-tile in a grid pattern with controllable origin and angle — classic broadcast transition.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Image Wipe</div>
+        <div class="effect-tag">Luma Wipe</div>
+        <div class="effect-desc">Uses any grayscale image as a wipe matte — every pixel tone determines when it transitions, enabling complex custom reveals.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Jaws</div>
+        <div class="effect-tag">Saw</div>
+        <div class="effect-desc">Sawtooth/jagged edge wipe between layers — jagged, aggressive reveal for action, horror, and edgy graphic transitions.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Light Wipe</div>
+        <div class="effect-tag">Radial Reveal</div>
+        <div class="effect-desc">Sweeps a glowing edge across the frame to reveal the next layer — light-speed wipes and editorial clean transitions.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Twister</div>
+        <div class="effect-tag">3D Flip</div>
+        <div class="effect-desc">Performs a 3D twisting/folding transition between two layers — page flips, rotating reveals, and folded-paper effects.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEYING -->
+  <section class="category cat-keying" id="keying">
+    <div class="cat-header">
+      <span class="cat-num">08</span>
+      <span class="cat-label">Keying</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">6 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">Keylight 1.2</div>
+        <div class="effect-tag">Green/Blue Screen</div>
+        <div class="effect-desc">Industry-standard chroma key. Screen matte, screen gain, despill bias, and edge correction — the primary keying tool for green/blue screen VFX.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Key Cleaner</div>
+        <div class="effect-tag">Matte Refine</div>
+        <div class="effect-desc">Restores detail at key edges (hair, fur, semi-transparent areas) lost during chroma keying — used after Keylight in the keying workflow.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Advanced Spill Suppressor</div>
+        <div class="effect-tag">Despill</div>
+        <div class="effect-desc">Removes residual screen color spill from foreground subjects with algorithm-based correction — essential final step in any key composite.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Simple Wire Removal</div>
+        <div class="effect-tag">Wire/Rig</div>
+        <div class="effect-desc">Paints out wires, rigs, or thin objects by sampling and interpolating neighboring pixels — stunt rigging and prop removal.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Extract</div>
+        <div class="effect-tag">Luma Key</div>
+        <div class="effect-desc">Keys out a luminance range to create a matte — white-on-black screen extraction, transparency from brightness thresholds.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Linear Color Key</div>
+        <div class="effect-tag">Color Key</div>
+        <div class="effect-desc">Simple hue/chroma/luminance sampler-based key — quick isolation of flat-color elements and basic compositing tasks.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIME -->
+  <section class="category cat-time" id="time">
+    <div class="cat-header">
+      <span class="cat-num">09</span>
+      <span class="cat-label">Time</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">5 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">Echo</div>
+        <div class="effect-tag">Ghosting</div>
+        <div class="effect-desc">Blends multiple time-offset frames into a single frame — motion trails, ghost doubles, streak stroboscopic movement.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Posterize Time</div>
+        <div class="effect-tag">Frame Rate</div>
+        <div class="effect-desc">Locks playback to a specified frame rate — creates strobe, choppy 8fps film, or stop-motion aesthetics from smooth footage.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Time Displacement</div>
+        <div class="effect-tag">Temporal Warp</div>
+        <div class="effect-desc">Uses a grayscale map to offset pixels through time — every brightness value plays a different moment, creating shattered-time and slit-scan effects.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Timewarp</div>
+        <div class="effect-tag">Retiming</div>
+        <div class="effect-desc">Optical-flow based speed ramping with motion-blur synthesis — smooth slow-motion and hyper-speed without frame-skip artifacts.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">CC Force Motion Blur</div>
+        <div class="effect-tag">Motion Blur</div>
+        <div class="effect-desc">Adds synthesized motion blur to layers that lack native blur — fixes CG renders, adds blur to title animations, shutter override.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEXT -->
+  <section class="category cat-text" id="text">
+    <div class="cat-header">
+      <span class="cat-num">10</span>
+      <span class="cat-label">Text</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">4 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">Numbers</div>
+        <div class="effect-tag">Counter</div>
+        <div class="effect-desc">Generates animated number displays (decimal, hex, timecode, date) — countdown timers, score counters, data readouts, HUD numbers.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Timecode</div>
+        <div class="effect-tag">TC Display</div>
+        <div class="effect-desc">Burns timecode or frame count directly onto a layer — slates, video proofing, frame-accurate annotation overlays.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Text Animator (Presets)</div>
+        <div class="effect-tag">Kinetic Type</div>
+        <div class="effect-desc">Character/word/line-based animation with range selectors — per-character position, scale, opacity, rotation, and blur for kinetic typography.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Path Text</div>
+        <div class="effect-tag">Legacy</div>
+        <div class="effect-desc">Flows text along a Bezier path — legacy effect superseded by text-on-mask-path, still useful for legacy project compatibility.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIO -->
+  <section class="category cat-audio" id="audio">
+    <div class="cat-header">
+      <span class="cat-num">11</span>
+      <span class="cat-label">Audio</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">5 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">Parametric EQ</div>
+        <div class="effect-tag">Frequency</div>
+        <div class="effect-desc">Three-band parametric equalizer with high/low shelf and notch modes — surgical frequency correction and tone shaping within AE.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Reverb</div>
+        <div class="effect-tag">Space</div>
+        <div class="effect-desc">Algorithmic reverb with decay, diffusion, and dry/wet — matches audio environments, adds space depth to dialogue and music.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">High-Low Pass</div>
+        <div class="effect-tag">Filter</div>
+        <div class="effect-desc">Simple high-pass or low-pass audio filter — removes rumble or hiss, radio telephone effect on voice.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Flange &amp; Chorus</div>
+        <div class="effect-tag">Modulation</div>
+        <div class="effect-desc">Comb-filter flanging and doubling chorus effects — vintage psychedelic audio, robot voice, and ensemble width.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Stereo Mixer</div>
+        <div class="effect-tag">Routing</div>
+        <div class="effect-desc">Pan, swap, and blend left/right channels — correct mono source placement, dual-mono to stereo conversion, channel routing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D CHANNEL -->
+  <section class="category cat-3d" id="3d">
+    <div class="cat-header">
+      <span class="cat-num">12</span>
+      <span class="cat-label">3D Channel</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">6 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">3D Channel Extract</div>
+        <div class="effect-tag">Data</div>
+        <div class="effect-desc">Reads EXR auxiliary channels (Z-depth, normals, UV, object ID) as grayscale layers — extracts render data for compositing passes.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Depth of Field</div>
+        <div class="effect-tag">Z-Depth</div>
+        <div class="effect-desc">Uses Z-depth pass from 3D renders to apply realistic depth-of-field blur — post-render focus pull and bokeh simulation.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Depth Matte</div>
+        <div class="effect-tag">Z-Slice</div>
+        <div class="effect-desc">Cuts a matte at a specific Z-depth range from 3D render — isolates foreground/background elements using depth data.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">EXtractoR / ProEXR</div>
+        <div class="effect-tag">Multi-Pass</div>
+        <div class="effect-desc">Extracts named multi-pass EXR layers (diffuse, specular, AO, shadow) into separate AE layers — full 3D composite workflows.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Fog 3D</div>
+        <div class="effect-tag">Atmospheric</div>
+        <div class="effect-desc">Adds Z-depth-aware atmospheric fog/haze — distant objects fade into color, matching real aerial perspective from 3D renders.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">ID Matte</div>
+        <div class="effect-tag">Object ID</div>
+        <div class="effect-desc">Isolates specific 3D objects from a render using their Object ID channel — per-object color grading and FX application.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UTILITY -->
+  <section class="category cat-expression" id="expression">
+    <div class="cat-header">
+      <span class="cat-num">13</span>
+      <span class="cat-label">Utility &amp; Expression Controls</span>
+      <div class="cat-line"></div>
+      <span class="cat-count">6 effects</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-name">Slider Control</div>
+        <div class="effect-tag">Expression</div>
+        <div class="effect-desc">Exposes a single numeric slider — link with expressions to drive any property across layers from one master control.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Checkbox Control</div>
+        <div class="effect-tag">Expression</div>
+        <div class="effect-desc">Exposes a boolean toggle — expression-switch layers on/off, toggle effect states, and create conditional animation logic.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Color Control</div>
+        <div class="effect-tag">Expression</div>
+        <div class="effect-desc">Exposes a color picker — drive any color property across the composition from one master color source via expressions.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Point Control</div>
+        <div class="effect-tag">Expression</div>
+        <div class="effect-desc">Exposes an X/Y point position — link lights, particles, or effects to follow a single master position control.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">Grow Bounds</div>
+        <div class="effect-tag">Bounds</div>
+        <div class="effect-desc">Expands the visible bounds of a layer beyond its original edges — prevents clipping when effects extend beyond layer boundaries.</div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-name">HDR Compander</div>
+        <div class="effect-tag">HDR</div>
+        <div class="effect-desc">Compresses or expands HDR values for use with 8/16-bit effects that would clip — preserves specular highlights through non-HDR-aware effects.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-note">Adobe After Effects CC–2025 · Effects &amp; Presets Reference · 13 Categories · 90+ Effects</div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#3ab8e8"></div>Blur</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e8643a"></div>Distort</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e8c73a"></div>Color</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4ae87a"></div>Generate</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#7b5ea7"></div>Stylize</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e83a9a"></div>Simulate</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3ae8c7"></div>Transition</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3ae8e8"></div>Keying</div>
+  </div>
+</footer>
+
+</body>
+</html>
